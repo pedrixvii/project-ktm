@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Daftar Mahasiswa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+
+                <h3 class="text-center">
+                    Form Pendaftaran Mahasiswa
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form action="/simpan" method="POST" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Foto</label>
+
+                        <input type="file" class="form-control" name="foto">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Nama</label>
+
+                        <input type="text" class="form-control" name="nama">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Tempat Lahir</label>
+
+                        <input type="text" class="form-control" name="tempat_lahir">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Tanggal Lahir</label>
+
+                        <input type="date" class="form-control" name="tanggal_lahir">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Alamat</label>
+
+                        <textarea class="form-control" rows="3" name="alamat"></textarea>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Jenis Kelamin
+                        </label>
+
+                        <select class="form-select" name="jenis_kelamin">
+
+                            <option value="">-- Pilih --</option>
+
+                            <option>Laki-laki</option>
+
+                            <option>Perempuan</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Strata
+                        </label>
+
+                        <select class="form-select" name="strata">
+
+                            <option>D3</option>
+
+                            <option>S1</option>
+
+                            <option>S2</option>
+
+                            <option>S3</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fakultas</label>
+
+                        <select class="form-select" id="fakultas" name="fakultas" onchange="ubahProdi()" required>
+
+                            <option value="">-- Pilih Fakultas --</option>
+
+                            <option value="Fakultas Ilmu Komputer">Fakultas Ilmu Komputer</option>
+
+                            <option value="Fakultas Ekonomi">Fakultas Ekonomi</option>
+
+                            <option value="Fakultas Komunikasi">Fakultas Komunikasi</option>
+
+                            <option value="Fakultas Teknik">Fakultas Teknik</option>
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Program Studi</label>
+
+                        <select class="form-select" id="prodi" name="prodi" required>
+
+                            <option value="">-- Pilih Program Studi --</option>
+
+                        </select>
+                    </div>
+
+                    <div class="text-center">
+
+                        <button class="btn btn-success">
+
+                            Daftar
+
+                        </button>
+
+                        <a href="/" class="btn btn-secondary">
+
+                            Kembali
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+
+        function ubahProdi() {
+
+            let fakultas = document.getElementById("fakultas").value;
+
+            let prodi = document.getElementById("prodi");
+
+            prodi.innerHTML = "";
+
+            let data = {
+
+                "Fakultas Ilmu Komputer": [
+
+                    "Informatika",
+                    "Sistem Informasi",
+                    "Teknik Komputer",
+                    "Kecerdasan Tiruan"
+
+                ],
+
+                "Fakultas Ekonomi": [
+
+                    "Manajemen",
+                    "Akuntansi",
+                    "Saham dan Bisnis"
+
+                ],
+
+                "Fakultas Komunikasi": [
+
+                    "Hubungan Internasional",
+                    "Public Relation",
+                    "Desain Komunikasi Visual"
+
+                ],
+
+                "Fakultas Teknik": [
+
+                    "Elektronik",
+                    "Robotika",
+                    "Industri",
+                    "Teknik Desain",
+                    "Arsitek"
+
+                ]
+
+            };
+
+            let optionAwal = document.createElement("option");
+
+            optionAwal.text = "-- Pilih Program Studi --";
+
+            optionAwal.value = "";
+
+            prodi.add(optionAwal);
+
+            if (data[fakultas]) {
+
+                data[fakultas].forEach(function (item) {
+
+                    let option = document.createElement("option");
+
+                    option.value = item;
+
+                    option.text = item;
+
+                    prodi.add(option);
+
+                });
+
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>

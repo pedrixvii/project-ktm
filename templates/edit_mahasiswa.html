@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Edit Mahasiswa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-warning">
+
+                <h3>Edit Mahasiswa</h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form action="/update/{{ mahasiswa.id }}" method="POST">
+
+                    <div class="mb-3">
+
+                        <label>Nama</label>
+
+                        <input type="text" name="nama" class="form-control" value="{{ mahasiswa.nama }}" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Tempat Lahir</label>
+
+                        <input type="text" name="tempat_lahir" class="form-control" value="{{ mahasiswa.tempat_lahir }}"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Tanggal Lahir</label>
+
+                        <input type="date" name="tanggal_lahir" class="form-control"
+                            value="{{ mahasiswa.tanggal_lahir }}" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Alamat</label>
+
+                        <textarea name="alamat" class="form-control" rows="3" required>{{ mahasiswa.alamat }}</textarea>
+
+                    </div>
+
+                    <button class="btn btn-success">
+
+                        Update
+
+                    </button>
+
+                    <a href="/mahasiswa" class="btn btn-secondary">
+
+                        Kembali
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
